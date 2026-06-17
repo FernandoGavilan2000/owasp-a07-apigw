@@ -1,0 +1,33 @@
+# --- Terraform ---
+# Directorio de trabajo: providers y plugins descargados (pesado, regenerable).
+.terraform/
+.terraform.tfstate.lock.info
+
+# State: contiene SECRETOS (JWT_SECRET) y ARNs en texto plano. Nunca a git.
+*.tfstate
+*.tfstate.*
+
+# Archivos de variables: suelen tener credenciales/secretos.
+*.tfvars
+*.tfvars.json
+
+# Logs de crash de Terraform.
+crash.log
+crash.*.log
+
+# Overrides locales.
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# --- Build de la Lambda ---
+# Carpeta intermedia con dependencias instaladas (regenerable con build.ps1).
+build/
+
+# NOTA: lambda_src.zip SE CONSERVA a proposito (no se ignora), para tener el
+# paquete listo sin reconstruir.
+
+# --- Python ---
+__pycache__/
+*.pyc
